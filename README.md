@@ -8,12 +8,12 @@
 Built as part of the [Applied AI Innovation and Research Enablement (AIRE) program](https://github.com/aire-program).
 
 Modern AI research depends on reproducibility—being able to move seamlessly from raw data to trained models and visualized insights.  
-This tutorial introduces how to integrate **Azure Machine Learning Studio** with **Microsoft Fabric** to build a transparent, reproducible workflow. You’ll learn to connect datasets, automate model training, and visualize results in Power BI—all within Microsoft’s education-tier tools.  
+This tutorial introduces how to integrate **Azure Machine Learning Studio** with **Microsoft Fabric** to build a transparent, reproducible workflow. You’ll learn to move data between the two, automate model training, and visualize results in Power BI.  
 By the end, you’ll have a working prototype of a data→model→visualization pipeline and a clear understanding of how to document and share it responsibly.
 
 ## What You’ll Learn
-- Set up a reproducible AI pipeline connecting **Azure ML Studio** and **Microsoft Fabric**.  
-- Automate the flow of data from ingestion to training and visualization.  
+- Set up a reproducible AI workflow using **Azure ML Studio** and **Microsoft Fabric**.  
+- Follow data from ingestion to training and visualization.  
 - Apply version control, documentation, and ethical design to ensure transparency.  
 - Reflect on reproducibility and accountability in [`/deliverables/REFLECTION.md`](deliverables/REFLECTION.md).
 
@@ -24,7 +24,9 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 - **Excel Copilot** – for early-stage data cleaning and metadata organization.  
 
 ## Prerequisites
-- A Microsoft account with access to **Fabric**, **Azure ML Studio**, and **Power BI (education or free tier)**.  
+- A work or school Microsoft account with access to **Fabric** and **Power BI**. You can use the [60-day free Fabric trial](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial).  
+- An Azure subscription for **Azure ML Studio**. Training a model uses paid computing time.  
+- **If you don’t see Copilot in Excel:** it depends on your Microsoft 365 license. You can paste your text or table into [Copilot Chat](https://copilot.cloud.microsoft) and use the same prompts.  
 - A small structured dataset (for example, CSV data on survey results, research metrics, or text classifications).  
 - Basic familiarity with supervised learning or model evaluation concepts.  
 
@@ -34,17 +36,17 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 **What:** Open your dataset in **Excel Copilot** and prompt:  
 > “Clean this dataset and standardize missing values for machine learning.”  
 **Why:** Well-structured data reduces noise and improves model reliability.  
-**Validate:** Each column has consistent types (numeric, categorical, or text) and no empty cells.
+**Validate:** Each column has consistent types (numeric, categorical, or text) and no empty cells. Save the file as a CSV.
 
 ### Step 2 – Import Data into Fabric  
-**What:** Upload the cleaned dataset into **Fabric Data Lakehouse** and confirm its schema.  
+**What:** In Fabric, create a **Lakehouse** and upload your CSV to its **Files** folder. Open the menu next to the file and choose **Load to Tables**.  
 **Why:** Fabric centralizes storage and provides traceable access for AI modeling.  
 **Validate:** The dataset appears under *Tables* with all fields properly detected.
 
-### Step 3 – Connect Fabric to Azure ML Studio  
-**What:** In **Azure ML Studio**, choose **Data → Connectors → Fabric Data Lakehouse** and select your dataset.  
-**Why:** This establishes a secure data pipeline between Fabric and ML Studio for reproducibility.  
-**Validate:** The dataset is visible in Azure ML Studio’s *Data Assets* panel.
+### Step 3 – Add the Same Data to Azure ML Studio  
+**What:** In [Azure ML Studio](https://ml.azure.com), go to **Data → Create**. Choose the **Tabular** type and upload the same CSV from your computer.  
+**Why:** Using the same file in both places keeps the workflow reproducible. Azure ML can also read files directly from Fabric, but that is [still in preview and needs code](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-datastore).  
+**Validate:** The dataset is listed under **Data**, and its row count matches the table in Fabric.
 
 ### Step 4 – Create and Train a Model  
 **What:** Use **Automated ML** to select a target column and generate a predictive or classification model.  
@@ -56,10 +58,10 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 **Why:** Versioning ensures others can reproduce or audit your workflow later.  
 **Validate:** The model appears under *Models → Registered Models* with a version tag.
 
-### Step 6 – Export Model Results to Fabric  
-**What:** Return to **Fabric** and link to the Azure ML output dataset using *OneLake Integration*.  
-**Why:** Exporting results closes the data loop between model training and analytics.  
-**Validate:** You can view prediction outputs and model summaries as new tables in Fabric.
+### Step 6 – Bring Model Results into Fabric  
+**What:** Save your model’s metrics, and any predictions you made, as CSV files. Upload them to your lakehouse, and choose **Load to Tables** for each one.  
+**Why:** Keeping the results next to the original data completes the path from data to model to chart.  
+**Validate:** The predictions and metrics appear as new tables in Fabric.
 
 ### Step 7 – Visualize in Power BI  
 **What:** Create a new **Power BI** report within Fabric and connect it to your model output tables.  
@@ -67,9 +69,9 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 **Validate:** Charts and visuals accurately represent metrics and predictions.
 
 ### Step 8 – Document Workflow Steps  
-**What:** Use Fabric’s **Data Lineage View** to export a visual summary of your data→model→visualization pipeline.  
-**Why:** Documenting each step ensures transparency and supports academic reproducibility.  
-**Validate:** The lineage view shows every connected process from ingestion to output.
+**What:** Open your Fabric workspace, switch to **Lineage view**, and take a screenshot. Then write down the steps that happened in Azure ML: the dataset version, training job name, and model version.  
+**Why:** Lineage view shows only what happened inside Fabric. Your notes cover the rest.  
+**Validate:** Someone else could follow your notes from the original file to the final chart.
 
 ### Step 9 – Reflect on Reproducibility and Ethics  
 **What:** In `/deliverables/REFLECTION.md`, summarize how AI workflows can remain ethical and verifiable.  
@@ -86,7 +88,7 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 | **Contextual Risk** | Could model predictions be misinterpreted or misused without context? |
 
 ## Validate & Troubleshoot
-- **Data connection error?** Re-authenticate Fabric access credentials in Azure ML Studio.  
+- **No “Load to Tables” option?** Check that the file is a CSV or Parquet file, not Excel.  
 - **Model training failed?** Ensure all columns are clean and numeric fields have no nulls.  
 - **Power BI missing data?** Refresh dataset permissions under *Model → Manage Connections*.  
 - **Version confusion?** Check model version history in Azure ML registry and log changes.  
