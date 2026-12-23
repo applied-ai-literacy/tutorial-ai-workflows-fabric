@@ -1,0 +1,22 @@
+# How this appears on Learn, the Wunderkammer Labs learning library. Change it here, not in Learn.
+title: Reproducible AI Workflows with Fabric
+description: Build one documented path from raw data to a trained model to a finished chart. You use Azure
+  Machine Learning and Microsoft Fabric together so that others can follow and repeat your work.
+topics:
+  - ai-ml
+  - data-workflows
+tools:
+  - Microsoft Fabric
+  - Azure Machine Learning
+  - Power BI
+  - Excel
+difficulty: Intermediate
+duration: About 3 hours
+needs: A Microsoft account with access to Fabric, Azure ML Studio and Power BI, and a small dataset.
+license:
+  name: MIT
+  path: LICENSE
+attachments:
+  - path: deliverables/REFLECTION.md
+    page: README.md
+    label: Reflection template
