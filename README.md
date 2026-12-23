@@ -5,6 +5,8 @@
 
 *Accessibility verified: screen-reader friendly, plain-language compliant*
 
+Built as part of the [Applied AI Innovation and Research Enablement (AIRE) program](https://github.com/aire-program).
+
 Modern AI research depends on reproducibility—being able to move seamlessly from raw data to trained models and visualized insights.  
 This tutorial introduces how to integrate **Azure Machine Learning Studio** with **Microsoft Fabric** to build a transparent, reproducible workflow. You’ll learn to connect datasets, automate model training, and visualize results in Power BI—all within Microsoft’s education-tier tools.  
 By the end, you’ll have a working prototype of a data→model→visualization pipeline and a clear understanding of how to document and share it responsibly.
@@ -95,5 +97,4 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 - [ ] Results visualized in Power BI.  
 - [ ] Workflow documented and reflected in `/deliverables/REFLECTION.md`.  
 
-© 2025 Ethan Watrall. Licensed under the MIT License.  
-Part of the *Applied AI Literacy in the Humanities & Social Sciences — Institutional Pilot* series.
+© 2025 Ethan Watrall. Licensed under the MIT License.
