@@ -13,7 +13,7 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 - Set up a reproducible AI pipeline connecting **Azure ML Studio** and **Microsoft Fabric**.  
 - Automate the flow of data from ingestion to training and visualization.  
 - Apply version control, documentation, and ethical design to ensure transparency.  
-- Reflect on reproducibility and accountability in `/deliverables/REFLECTION.md`.
+- Reflect on reproducibility and accountability in [`/deliverables/REFLECTION.md`](deliverables/REFLECTION.md).
 
 ## Tools You’ll Use
 - **Microsoft Fabric** – for data ingestion, transformation, and analytics integration.  
@@ -90,10 +90,10 @@ By the end, you’ll have a working prototype of a data→model→visualization 
 - **Version confusion?** Check model version history in Azure ML registry and log changes.  
 
 ## Deliverable Checklist
-- [x] Dataset cleaned and uploaded to Fabric.  
-- [x] Model trained and versioned in Azure ML Studio.  
-- [x] Results visualized in Power BI.  
-- [x] Workflow documented and reflected in `/deliverables/REFLECTION.md`.  
+- [ ] Dataset cleaned and uploaded to Fabric.  
+- [ ] Model trained and versioned in Azure ML Studio.  
+- [ ] Results visualized in Power BI.  
+- [ ] Workflow documented and reflected in `/deliverables/REFLECTION.md`.  
 
 © 2025 Ethan Watrall. Licensed under the MIT License.  
 Part of the *Applied AI Literacy in the Humanities & Social Sciences — Institutional Pilot* series.
